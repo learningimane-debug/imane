@@ -1,0 +1,6 @@
+{
+  "name": "سكينة — مهامك ونواياك اليومية",
+  "description": "تطبيق هادئ وبسيط لمتابعة مهام العبادة اليومية، الاستيقاظ المبكر، بطاقات النية، وبناء خلق اليقين وترك الغيبة مع حصيلة أسبوعية وشهرية وبرنامج حوافز.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "User preferences for early wake-up target time and 10-day Quran khatmah challenge progress.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the owning user."
+        },
+        "wakeTargetTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$",
+          "description": "Daily early wake-up target time in HH:MM 24h format."
+        },
+        "khatmahDoneJuz": {
+          "type": "string",
+          "maxLength": 30,
+          "pattern": "^[01]{30}$",
+          "description": "30-character bitstring representing completion of each Juz (1-30) in the 10-day Khatmah challenge."
+        },
+        "khatmahStartDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$",
+          "description": "Start date of the current 10-day Khatmah challenge in YYYY-MM-DD format."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when settings were created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when settings were last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "wakeTargetTime",
+        "khatmahDoneJuz",
+        "khatmahStartDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily record of spiritual tasks, wake-up status, character training, gheebah resist/slip counters, heart tracker, and intention card.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the owning user."
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Calendar day key in YYYY-MM-DD format."
+        },
+        "wokeEarly": {
+          "type": "boolean",
+          "description": "Whether the user woke up early."
+        },
+        "wakeTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^(|[0-2][0-9]:[0-5][0-9])$",
+          "description": "Actual wake-up time in HH:MM format."
+        },
+        "stayedAwake": {
+          "type": "boolean",
+          "description": "Whether the user stayed awake after waking up."
+        },
+        "qiyamPrayed": {
+          "type": "boolean",
+          "description": "Whether two rak'ahs of Qiyam with dua were completed."
+        },
+        "istighfarCount": {
+          "type": "integer",
+          "description": "Count of Istighfar completed today (0 to 1000)."
+        },
+        "morningAdhkar": {
+          "type": "boolean",
+          "description": "Whether morning adhkar were completed."
+        },
+        "quranWird": {
+          "type": "boolean",
+          "description": "Whether daily Quran wird was completed."
+        },
+        "quranNote": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional short note about the Quran portion read."
+        },
+        "tajDhikrCount": {
+          "type": "integer",
+          "description": "Count of Taj al-Dhikr completed today (0 to 100)."
+        },
+        "eveningAdhkar": {
+          "type": "boolean",
+          "description": "Whether evening adhkar were completed."
+        },
+        "salawatCount": {
+          "type": "integer",
+          "description": "Count of Salawat upon the Prophet completed today (0 to 1000)."
+        },
+        "yaqeenStudied": {
+          "type": "boolean",
+          "description": "Whether today's Yaqeen lesson was read."
+        },
+        "yaqeenApplied": {
+          "type": "boolean",
+          "description": "Whether today's Yaqeen practical action was applied."
+        },
+        "yaqeenNote": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Short personal reflection on practicing Yaqeen."
+        },
+        "gheebahStatus": {
+          "type": "string",
+          "enum": ["pending", "pure", "slipped"],
+          "description": "Daily status of avoiding backbiting (gheebah)."
+        },
+        "gheebahResistedCount": {
+          "type": "integer",
+          "description": "Number of times the user held back from backbiting today (0 to 500)."
+        },
+        "gheebahSlippedCount": {
+          "type": "integer",
+          "description": "Number of backbiting slips today (0 to 500)."
+        },
+        "gheebahNote": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Short personal reflection on guarding the tongue."
+        },
+        "kaffarahDone": {
+          "type": "boolean",
+          "description": "Whether istighfar/dua recovery was completed if slipped."
+        },
+        "heartGoodCount": {
+          "type": "integer",
+          "description": "Additional acts of obedience logged on the heart page today (0 to 200)."
+        },
+        "heartSinCount": {
+          "type": "integer",
+          "description": "Additional sins or slips logged on the heart page today (0 to 200)."
+        },
+        "heartTawbahCount": {
+          "type": "integer",
+          "description": "Repentance and seeking forgiveness resets logged today (0 to 200)."
+        },
+        "heartNote": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Personal reflection written on the heart page."
+        },
+        "intentionText": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Written intention card text for the day."
+        },
+        "intentionAttemptNote": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Written note describing the attempt or outcome of today's intention."
+        },
+        "intentionOutcome": {
+          "type": "string",
+          "enum": ["active", "achieved", "attempted"],
+          "description": "Outcome state for today's intention card."
+        },
+        "pointsEarned": {
+          "type": "integer",
+          "description": "Total reward points earned on this day (0 to 200)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the daily log was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the daily log was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "dateKey",
+        "wokeEarly",
+        "wakeTime",
+        "stayedAwake",
+        "qiyamPrayed",
+        "istighfarCount",
+        "morningAdhkar",
+        "quranWird",
+        "quranNote",
+        "tajDhikrCount",
+        "eveningAdhkar",
+        "salawatCount",
+        "yaqeenStudied",
+        "yaqeenApplied",
+        "yaqeenNote",
+        "gheebahStatus",
+        "gheebahResistedCount",
+        "gheebahSlippedCount",
+        "gheebahNote",
+        "kaffarahDone",
+        "heartGoodCount",
+        "heartSinCount",
+        "heartTawbahCount",
+        "heartNote",
+        "intentionText",
+        "intentionAttemptNote",
+        "intentionOutcome",
+        "pointsEarned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RewardItem": {
+      "title": "RewardItem",
+      "description": "User-defined personal reward redeemable with earned points.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the owning user."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Reward display title."
+        },
+        "cost": {
+          "type": "integer",
+          "description": "Points required to redeem this reward (10 to 5000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when reward was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when reward was last updated."
+        }
+      },
+      "required": ["ownerId", "title", "cost", "createdAt", "updatedAt"]
+    },
+    "RedemptionRecord": {
+      "title": "RedemptionRecord",
+      "description": "Immutable record of a personal reward redeemed by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the owning user."
+        },
+        "rewardId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID of the redeemed RewardItem document."
+        },
+        "rewardTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Snapshot title of the redeemed reward."
+        },
+        "cost": {
+          "type": "integer",
+          "description": "Point cost deducted at redemption time (10 to 5000)."
+        },
+        "redeemedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the reward was redeemed."
+        }
+      },
+      "required": ["ownerId", "rewardId", "rewardTitle", "cost", "redeemedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Single user preference document ('main') storing wake-up target time and 10-day Khatmah progress."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Per-day progress document covering tasks, early wake-up, character training, gheebah resist/slip counters, heart tracker, and intention card."
+    },
+    "/users/{userId}/rewards/{rewardId}": {
+      "schema": { "$ref": "#/entities/RewardItem" },
+      "description": "Personal redeemable reward definitions owned by the user."
+    },
+    "/users/{userId}/redemptions/{redemptionId}": {
+      "schema": { "$ref": "#/entities/RedemptionRecord" },
+      "description": "Immutable history of redeemed rewards owned by the user."
+    }
+  }
+}
